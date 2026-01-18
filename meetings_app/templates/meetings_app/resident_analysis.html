@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resident Analysis</title>
+    <link rel="stylesheet" href="{% static 'meetings_app/css/resident_analysis.css' %}">
+</head>
+<body>
+
+    <h1>Resident Analysis</h1>
+
+    <form method="get">
+        <label for="location"><strong>Find Resident</strong></label><br><br>
+        <label for="location">Location:</label>
+        <select name="location" id="location" required>
+            <option value="" disabled {% if not selected_location %}selected{% endif %}>Select a location</option>
+            {% for loc in locations %}
+                <option value="{{ loc }}" {% if loc == selected_location %}selected{% endif %}>{{ loc }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if selected_location %}
+        <h2>Residents who attended a meeting at "{{ selected_location }}"</h2>
+
+        {% if results %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resident ID</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results %}
+                        <tr>
+                            <td>{{ row.rID }}</td>
+
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No residents found for this location.</p>
+        {% endif %}
+    {% endif %}
+       <hr><br>
+
+    <form method="get">
+        <label for="resident_id"><strong>Analyze Resident</strong></label><br><br>
+        <label for="resident_id">Resident ID:</label>
+        <input type="text" name="resident_id" id="resident_id" value="{{ resident_id|default:'' }}" required>
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if resident_id %}
+        <h2>Statistics for Resident ID {{ resident_id }}</h2>
+        <ul>
+            Number of distinct villains who followed: {{ stats.distinct_villains }}<br>
+            Number of meetings without follow-up: {{ stats.no_follow_meetings }}<br>
+            Most used surveillance method: {{ stats.most_used_method }}
+        </ul>
+    {% endif %}
+
+    <br><br>
+  <nav>
+    <a href="{% url 'home' %}">Home Page</a>
+    <a href="{% url 'add_surveillance' %}">Add Surveillance</a>
+    <a href="{% url 'query_results' %}">Query_results</a>
+</nav>
+
+</body>
+</html>

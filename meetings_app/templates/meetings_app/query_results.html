@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Query Results</title>
+    <link rel="stylesheet" href="{% static 'meetings_app/css/query_results.css' %}">
+</head>
+<body>
+
+    <div class="main-title">Query Results</div>
+
+
+    <h2>Query 1:</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Resident ID</th>
+                <th>Busy Meeting Count</th>
+                <th>Total Risk</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results %}
+                <tr>
+                    <td>{{ row.rID }}</td>
+                    <td>{{ row.NumBM }}</td>
+                    <td>{{ row.NumInRisk }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+    <h2>Query 2:</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Meeting ID</th>
+                <th>Villain ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results_query2 %}
+                <tr>
+                    <td>{{ row.mID }}</td>
+                    <td>{{ row.vID }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <nav>
+        <a href="{% url 'home' %}">Home Page</a>
+        <a href="{% url 'add_surveillance' %}">Add Surveillance</a>
+        <a href="{% url 'resident_analysis' %}">Resident Analysis</a>
+    </nav>
+
+</body>
+</html>

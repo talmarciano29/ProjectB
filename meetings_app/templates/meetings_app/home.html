@@ -1,0 +1,22 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meetings App</title>
+    <link rel="stylesheet" href="{% static 'meetings_app/css/style.css' %}">
+</head>
+<body>
+    <h1>The Meetings App Home Page</h1>
+
+    <img src="{% static 'meetings_app/image/imageprojet.png' %}" alt="Surveillance Image">
+
+    <p>
+        A demo website for the Meetings App, presenting meetings, resident participation, and surveillance information.
+    </p>
+
+    <a href="{% url 'query_results' %}">Query Results</a>
+    <a href="{% url 'add_surveillance' %}">Add Surveillance</a>
+    <a href="{% url 'resident_analysis' %}">Resident Analysis</a>
+</body>
+</html>
