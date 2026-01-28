@@ -108,14 +108,17 @@ def query_results_view(request):
 
     with connection.cursor() as cursor:
         cursor.execute("""
-            SELECT G.rID, COUNT(*) AS NumBM, I.NumInRisk
-            FROM BusyMeetings B
-            JOIN GoodResident G ON B.mID = G.mID
-            JOIN InRisk I ON G.rID = I.rID
-            GROUP BY G.rID, I.NumInRisk
-            HAVING COUNT(*) >= 5
-            ORDER BY I.NumInRisk DESC, G.rID ASC
-        """)
+                                SELECT
+                      G.rID,
+                      COUNT(*)        AS NumBM,
+                      SUM(R.risk)     AS NumInRisk
+                    FROM BusyMeetings      B
+                    JOIN GoodResident      G ON G.mID = B.mID
+                    JOIN ResidentsMeetings R ON R.rID = G.rID AND R.mID = G.mID
+                    GROUP BY G.rID
+                    HAVING COUNT(*) >= 5
+                    ORDER BY NumInRisk DESC, G.rID ASC;
+                            """)
         results_query1 = dictfetchall(cursor)
 
     with connection.cursor() as cursor:
